@@ -63,4 +63,26 @@ describe('Reflect', () => {
         )
         expect(m3).toEqual(m4)
     })
+
+    it('must keep members named like Object.prototype members apart', () => {
+        class A {}
+        class B {}
+        for (const name of [
+            'toString',
+            'valueOf',
+            'constructor',
+            '__proto__',
+        ]) {
+            _reflect.defineMetadata('k', `A.${name}`, A.prototype, name)
+            expect(_reflect.getOwnMetadata('k', A.prototype, name)).toBe(
+                `A.${name}`,
+            )
+            expect(
+                _reflect.getOwnMetadata('k', B.prototype, name),
+            ).toBeUndefined()
+        }
+        expect(_reflect.getOwnMetadata('toString', A)).toBeUndefined()
+        expect('k' in Object.prototype.toString).toBe(false)
+        expect('k' in Object.prototype).toBe(false)
+    })
 })

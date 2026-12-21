@@ -274,7 +274,13 @@ describe('helpers/isConstructor', () => {
         ['class', Named, true],
         ['anonymous class', anonClass, false],
         ['named function (strict)', namedFn, true],
-        ['named function (sloppy)', sloppyFn, false],
+        // Up to Node 24 a sloppy function has an own `caller`; without it, it
+        // can't be told from a class, like a strict one
+        [
+            'named function (sloppy)',
+            sloppyFn,
+            Object.getOwnPropertyDescriptor(sloppyFn, 'caller') === undefined,
+        ],
         ['arrow function', () => undefined, false],
         ['async function', async function af() {}, false],
         ['generator function', function* gf() {}, true],

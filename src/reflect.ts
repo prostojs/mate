@@ -35,12 +35,13 @@ function getMetaObject(
     const targetKey = getConstructor(target)
     let meta = metadata.get(targetKey)
     if (!meta) {
-        meta = {} as Record<string, unknown>
+        // prototype-free: a member may be named `toString`
+        meta = Object.create(null) as Record<string, unknown>
         metadata.set(targetKey, meta)
     }
     if (isParam) {
         meta = (meta[prop as keyof typeof meta] =
-            meta[prop as keyof typeof meta] || {}) as Record<
+            meta[prop as keyof typeof meta] || Object.create(null)) as Record<
             string | symbol,
             unknown
         >
