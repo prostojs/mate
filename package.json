@@ -1,6 +1,6 @@
 {
     "name": "@prostojs/mate",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "description": "MATE is TS Metadata Organizer",
     "keywords": [
         "decorators",

@@ -1,3 +1,12 @@
+## [0.5.2](https://github.com/prostojs/mate/compare/v0.5.1...v0.5.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* metadata of members named like Object.prototype members ([9505da3](https://github.com/prostojs/mate/commit/9505da3bd1a1b59293c3a26e098a3d5d4e1b4eb7))
+
+
+
 ## [0.5.1](https://github.com/prostojs/mate/compare/v0.5.0...v0.5.1) (2026-10-09)
 
 
