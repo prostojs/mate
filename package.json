@@ -48,12 +48,12 @@
         "@prostojs/dye": "^0.5.0",
         "@swc/core": "^1.15.13",
         "@types/node": "^22.19.11",
-        "conventional-changelog": "^3.1.25",
-        "conventional-changelog-cli": "^2.2.2",
+        "conventional-changelog": "^6.0.0",
+        "conventional-changelog-cli": "^5.0.0",
         "enquirer": "^2.4.1",
         "execa": "^5.1.1",
         "minimist": "^1.2.8",
-        "oxfmt": "^0.35.0",
+        "oxfmt": "^0.84.0",
         "oxlint": "^1.50.0",
         "reflect-metadata": "^0.1.14",
         "rolldown": "1.0.0-rc.5",
@@ -61,8 +61,13 @@
         "semver": "^7.7.4",
         "typescript": "^5.9.3",
         "unplugin-swc": "^1.5.9",
-        "vitest": "^3.2.4",
+        "vitest": "^4.1.12",
         "yorkie": "^2.0.0"
+    },
+    "pnpm": {
+        "overrides": {
+            "execa@0.8.0>cross-spawn": "^6.0.8"
+        }
     },
     "gitHooks": {
         "commit-msg": "node scripts/verifyCommit.js"
